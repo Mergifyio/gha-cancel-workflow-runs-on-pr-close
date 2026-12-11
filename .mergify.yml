@@ -15,20 +15,6 @@ queue_rules:
         - approved-by
     merge_method: squash
 
-pull_request_rules:
-  - name: request review
-    conditions:
-      - -author=renovate[bot]
-      - -merged
-      - -closed
-      - "#approved-reviews-by=0"
-      - "#changes-requested-reviews-by=0"
-      - "review-requested!=@devs"
-    actions:
-      request_reviews:
-        teams:
-          - devs
-
 merge_queue:
   max_parallel_checks: 5
 
